@@ -265,11 +265,9 @@ Install the following:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/CodeMentor.git
+git clone https://github.com/subhrank09/CodeMentorAI
 cd CodeMentor
 ```
-
-Replace `YOUR_USERNAME` with your GitHub username.
 
 ### 2. Backend Setup
 
