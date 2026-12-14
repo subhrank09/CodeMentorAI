@@ -1,0 +1,1081 @@
+sample_id,language,code,algorithm_category,time_complexity,code_hash
+CM0001,python,"def find_maximum(arr):
+    maximum = arr[0]
+    for value in arr:
+        if value > maximum:
+            maximum = value
+    return maximum",Array,O(n),93b3c58cf17e28e1146c4a9a9012643c561eaa4e150e6f708b7a2d468e936bc5
+CM0002,python,"def rotate_array(arr, k):
+    if not arr:
+        return arr
+    k = k % len(arr)
+    return arr[-k:] + arr[:-k]",Array,O(n),228738e00b0d18bdbd9dc5e7f9c969c4042a0e81aade446cf3f7a8cfcdcc7c12
+CM0003,python,"def is_palindrome(text):
+    cleaned = text.lower().replace("" "", """")
+    return cleaned == cleaned[::-1]",String,O(n),4f9453cd6e3a410dbba3c98d008e2fed20b019b6dfaa191fd38019b22cf15e16
+CM0004,python,"def count_vowels(text):
+    vowels = set(""aeiouAEIOU"")
+    count = 0
+    for char in text:
+        if char in vowels:
+            count += 1
+    return count",String,O(n),19f528201df3466d9afea8f843e91840e9faeaa3b49c5b8778d05337cc26dadf
+CM0005,python,"def bubble_sort(arr):
+    result = arr[:]
+    n = len(result)
+    for i in range(n):
+        for j in range(0, n - i - 1):
+            if result[j] > result[j + 1]:
+                result[j], result[j + 1] = result[j + 1], result[j]
+    return result",Sorting,O(n^2),def61fd99b7996dab059eb1ee6b30da463e8fbb7f48cb6ee33fc169350ab255a
+CM0006,python,"def merge_sort(arr):
+    if len(arr) <= 1:
+        return arr
+
+    mid = len(arr) // 2
+    left = merge_sort(arr[:mid])
+    right = merge_sort(arr[mid:])
+
+    result = []
+    i = j = 0
+
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            result.append(left[i])
+            i += 1
+        else:
+            result.append(right[j])
+            j += 1
+
+    return result + left[i:] + right[j:]",Sorting,O(n log n),d96c5f969ed1b325529eb05dade10b7b117839b322e5485b74ca3599324747d6
+CM0007,python,"def linear_search(arr, target):
+    for index, value in enumerate(arr):
+        if value == target:
+            return index
+    return -1",Searching,O(n),6a1d6237d8d73af5ad51f21fd4388de2f1f761470aa66151cd74c43292cddbf1
+CM0008,python,"def binary_search(arr, target):
+    low = 0
+    high = len(arr) - 1
+
+    while low <= high:
+        mid = (low + high) // 2
+
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            low = mid + 1
+        else:
+            high = mid - 1
+
+    return -1",Searching,O(log n),e2d1bbffff06b1604055dadd927a511c40cd4219c2bbe12763641823eb7ef01f
+CM0009,python,"def pair_sum_sorted(arr, target):
+    left = 0
+    right = len(arr) - 1
+
+    while left < right:
+        total = arr[left] + arr[right]
+
+        if total == target:
+            return [left, right]
+        elif total < target:
+            left += 1
+        else:
+            right -= 1
+
+    return []",Two Pointer,O(n),2bf18e23e0a2ba07d74ac60a73725e24ce2c2dbc0f996ff65ce1351be80fee62
+CM0010,python,"def remove_duplicates_sorted(arr):
+    if not arr:
+        return []
+
+    write = 1
+
+    for read in range(1, len(arr)):
+        if arr[read] != arr[read - 1]:
+            write += 1
+
+    return arr[:write]",Two Pointer,O(n),5a72fced4392d4df49d1896acb5dbfba51b1e478d4ca8950dca138e1f6f454b0
+CM0011,python,"def maximum_window_sum(arr, k):
+    if k <= 0 or k > len(arr):
+        return None
+
+    window_sum = sum(arr[:k])
+    maximum = window_sum
+
+    for right in range(k, len(arr)):
+        window_sum += arr[right] - arr[right - k]
+        maximum = max(maximum, window_sum)
+
+    return maximum",Sliding Window,O(n),ff509d1d21e19a370eb045f6795e0d7d8d668dfa2af549b3b1682836f676b991
+CM0012,python,"def longest_unique_substring(text):
+    last_seen = {}
+    left = 0
+    best = 0
+
+    for right, char in enumerate(text):
+        if char in last_seen and last_seen[char] >= left:
+            left = last_seen[char] + 1
+
+        last_seen[char] = right
+        best = max(best, right - left + 1)
+
+    return best",Sliding Window,O(n),eb971c14843224d202496d40c5d9c184495f7f245cdfa872e2ce2a9197276548
+CM0013,python,"def valid_parentheses(text):
+    stack = []
+    pairs = {"")"": ""("", ""]"": ""["", ""}"": ""{""}
+
+    for char in text:
+        if char in ""([{"":
+            stack.append(char)
+        elif char in pairs:
+            if not stack or stack.pop() != pairs[char]:
+                return False
+
+    return len(stack) == 0",Stack,O(n),c7760f1290997d822fe74afee9c4d3ec85abeb727f1461780fd3cd1f239a966f
+CM0014,python,"def next_greater_elements(arr):
+    result = [-1] * len(arr)
+    stack = []
+
+    for index, value in enumerate(arr):
+        while stack and arr[stack[-1]] < value:
+            previous = stack.pop()
+            result[previous] = value
+
+        stack.append(index)
+
+    return result",Stack,O(n),1f620b21f76f5b8d9dff5a1387693331637ed2a396f68031f0cc845bb86cd888
+CM0015,python,"from collections import deque
+
+def queue_processing(items):
+    queue = deque(items)
+    result = []
+
+    while queue:
+        result.append(queue.popleft())
+
+    return result",Queue,O(n),9d488357520be0e01e5d0f8eb6f73ff1372bb32af30793031ed58e335db5824e
+CM0016,python,"from collections import deque
+
+def generate_binary_numbers(n):
+    queue = deque([""1""])
+    result = []
+
+    for _ in range(n):
+        current = queue.popleft()
+        result.append(current)
+        queue.append(current + ""0"")
+        queue.append(current + ""1"")
+
+    return result",Queue,O(n),b0eadbb0b98c825bd2c0a87a0c34adbf4ad06d9b08822ec46af7bd19fcdd9bbc
+CM0017,python,"class Node:
+    def __init__(self, value):
+        self.value = value
+        self.next = None
+
+def reverse_linked_list(head):
+    previous = None
+    current = head
+
+    while current:
+        following = current.next
+        current.next = previous
+        previous = current
+        current = following
+
+    return previous",Linked List,O(n),3c455843b5a844a377ab6b0606933284a1b68c6eb44112e8629f02152f8c979d
+CM0018,python,"def has_cycle(head):
+    slow = head
+    fast = head
+
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+
+        if slow is fast:
+            return True
+
+    return False",Linked List,O(n),8f89b9dfa22a9d4cd4e19867ded28a273a4e652ab9766b604ed9c3e44d4288e8
+CM0019,python,"class TreeNode:
+    def __init__(self, value):
+        self.value = value
+        self.left = None
+        self.right = None
+
+def inorder_traversal(root):
+    result = []
+
+    def visit(node):
+        if node is None:
+            return
+
+        visit(node.left)
+        result.append(node.value)
+        visit(node.right)
+
+    visit(root)
+    return result",Tree,O(n),d9069828b56821aa3dc57b54850f5b516913ec13b358c72a2a5ebed4182a9aec
+CM0020,python,"def tree_height(root):
+    if root is None:
+        return 0
+
+    left_height = tree_height(root.left)
+    right_height = tree_height(root.right)
+
+    return 1 + max(left_height, right_height)",Tree,O(n),4fa1d913c6468d9fdb30f9ae741c03ab941e70eeb9d5c5efc0610b4ee168be57
+CM0021,python,"def depth_first_search(graph, start):
+    visited = set()
+    stack = [start]
+    order = []
+
+    while stack:
+        vertex = stack.pop()
+
+        if vertex in visited:
+            continue
+
+        visited.add(vertex)
+        order.append(vertex)
+
+        for neighbor in graph[vertex]:
+            if neighbor not in visited:
+                stack.append(neighbor)
+
+    return order",Graph,O(V+E),cf3fe4f5729f5ee31fd4230d96f283e5c70444a48258f7d7ef3c108e744cd439
+CM0022,python,"from collections import deque
+
+def breadth_first_search(graph, start):
+    visited = {start}
+    queue = deque([start])
+    order = []
+
+    while queue:
+        vertex = queue.popleft()
+        order.append(vertex)
+
+        for neighbor in graph[vertex]:
+            if neighbor not in visited:
+                visited.add(neighbor)
+                queue.append(neighbor)
+
+    return order",Graph,O(V+E),452bffda4a64be1de7002e75567e2eee7708e00e37d4d91c719d0fb120372056
+CM0023,python,"def activity_selection(activities):
+    activities = sorted(activities, key=lambda item: item[1])
+
+    selected = []
+    last_finish = float(""-inf"")
+
+    for start, finish in activities:
+        if start >= last_finish:
+            selected.append((start, finish))
+            last_finish = finish
+
+    return selected",Greedy,O(n log n),3cb5acdc39c31591e74c1daf7a08adfac59b7956382047f20c900e17ae6619e5
+CM0024,python,"def fractional_knapsack(items, capacity):
+    items = sorted(
+        items,
+        key=lambda item: item[0] / item[1],
+        reverse=True
+    )
+
+    total_value = 0.0
+
+    for value, weight in items:
+        if capacity <= 0:
+            break
+
+        taken = min(weight, capacity)
+        total_value += taken * (value / weight)
+        capacity -= taken
+
+    return total_value",Greedy,O(n log n),53e5572a993b83e0b449542131bfa16456ffc00667be9d34ba00ffbe7334e059
+CM0025,python,"def fibonacci_dp(n):
+    if n <= 1:
+        return n
+
+    dp = [0] * (n + 1)
+    dp[1] = 1
+
+    for index in range(2, n + 1):
+        dp[index] = dp[index - 1] + dp[index - 2]
+
+    return dp[n]",Dynamic Programming,O(n),8f4397c5345b514a847ce025ca0be99361cce9a42319c4e65c915bb6393afa8b
+CM0026,python,"def zero_one_knapsack(weights, values, capacity):
+    dp = [0] * (capacity + 1)
+
+    for index in range(len(weights)):
+        for current in range(capacity, weights[index] - 1, -1):
+            dp[current] = max(
+                dp[current],
+                values[index] + dp[current - weights[index]]
+            )
+
+    return dp[capacity]",Dynamic Programming,O(nC),65a39c3b30b44aede0977807bf91b616f60b42047e68d77b7349a4a97461a451
+CM0027,python,"def frequency_counter(items):
+    frequency = {}
+
+    for item in items:
+        frequency[item] = frequency.get(item, 0) + 1
+
+    return frequency",Hashing,O(n),d278229950e8bfa2948ae04015f380c828bc7040ef149f80b9a7d8024a8a600b
+CM0028,python,"def two_sum_hash(items, target):
+    seen = {}
+
+    for index, value in enumerate(items):
+        complement = target - value
+
+        if complement in seen:
+            return [seen[complement], index]
+
+        seen[value] = index
+
+    return []",Hashing,O(n),757d5303839b704de4dbdab1364df5b2315458dca703c0aaebf9cf75665fc6a4
+CM0029,python,"def factorial_recursive(n):
+    if n <= 1:
+        return 1
+
+    return n * factorial_recursive(n - 1)",Recursion,O(n),9c23a860ace7813cba8aef19fe7291a867f2eaf99a154a0087bd93ff949a9f05
+CM0030,python,"def recursive_binary_search(arr, target, low, high):
+    if low > high:
+        return -1
+
+    mid = (low + high) // 2
+
+    if arr[mid] == target:
+        return mid
+
+    if arr[mid] < target:
+        return recursive_binary_search(
+            arr, target, mid + 1, high
+        )
+
+    return recursive_binary_search(
+        arr, target, low, mid - 1
+    )",Recursion,O(log n),f38f12da38701a446bef4cbe46f239d5460b743306b449a0a11913d352b38b03
+java_001,java,"public class Main {
+    public static int findMax(int[] arr) {
+        int max = arr[0];
+        for (int x : arr) {
+            if (x > max) max = x;
+        }
+        return max;
+    }
+}",Array,O(n),0a6bbe1316dafb996d9fef864f00b28b1fcb367a7467c22a07621b85bac0dd59
+java_002,java,"public class Main {
+    public static void reverse(int[] arr) {
+        int left = 0;
+        int right = arr.length - 1;
+        while (left < right) {
+            int temp = arr[left];
+            arr[left] = arr[right];
+            arr[right] = temp;
+            left++;
+            right--;
+        }
+    }
+}",Array,O(n),fa779a1aa4c099e9ce1d8375ea6c759e6515a8ea851969f32a25abf308cdc17b
+java_003,java,"public class Main {
+    public static boolean isPalindrome(String s) {
+        int left = 0;
+        int right = s.length() - 1;
+        while (left < right) {
+            if (s.charAt(left) != s.charAt(right)) return false;
+            left++;
+            right--;
+        }
+        return true;
+    }
+}",String,O(n),d0d503a6ceda23886073e451018c1cc3dfd67079181e0e5e5c8ab2efcdef3b5f
+java_004,java,"public class Main {
+    public static int countVowels(String s) {
+        int count = 0;
+        for (int i = 0; i < s.length(); i++) {
+            char c = Character.toLowerCase(s.charAt(i));
+            if (""aeiou"".indexOf(c) >= 0) count++;
+        }
+        return count;
+    }
+}",String,O(n),98f9627c9d93f72df3c59a2faf8d1c73211aaba59a13147f9db8bf06bafb4725
+java_005,java,"public class Main {
+    public static void bubbleSort(int[] arr) {
+        for (int i = 0; i < arr.length; i++) {
+            for (int j = 0; j < arr.length - i - 1; j++) {
+                if (arr[j] > arr[j + 1]) {
+                    int temp = arr[j];
+                    arr[j] = arr[j + 1];
+                    arr[j + 1] = temp;
+                }
+            }
+        }
+    }
+}",Sorting,O(n^2),6b9f96f43bb0374ddaf586782d3f3ccdd9885fe57677e7f0257e61e2dd6b0e25
+java_006,java,"import java.util.Arrays;
+
+public class Main {
+    public static void mergeSort(int[] arr) {
+        Arrays.sort(arr);
+    }
+}",Sorting,O(n log n),d0afd1f4b85158c5575bbdabf2ac419900ea37ba0aedf8878137a3f329c0dc36
+java_007,java,"public class Main {
+    public static int linearSearch(int[] arr, int target) {
+        for (int i = 0; i < arr.length; i++) {
+            if (arr[i] == target) return i;
+        }
+        return -1;
+    }
+}",Searching,O(n),96461ec3138eea88dd47acda883cc7c58394e64399663e56566c02343c223aa8
+java_008,java,"public class Main {
+    public static int binarySearch(int[] arr, int target) {
+        int left = 0;
+        int right = arr.length - 1;
+        while (left <= right) {
+            int mid = left + (right - left) / 2;
+            if (arr[mid] == target) return mid;
+            if (arr[mid] < target) left = mid + 1;
+            else right = mid - 1;
+        }
+        return -1;
+    }
+}",Searching,O(log n),a8ca1d1d1f6f9b379de2cc368be9fdade0b389c8d0b7f42a913f5ebf681e540d
+java_009,java,"public class Main {
+    public static boolean pairSum(int[] arr, int target) {
+        int left = 0;
+        int right = arr.length - 1;
+        while (left < right) {
+            int sum = arr[left] + arr[right];
+            if (sum == target) return true;
+            if (sum < target) left++;
+            else right--;
+        }
+        return false;
+    }
+}",Two Pointer,O(n),fcd9897fda595de9e94180724c879773f4f1c6cca7831da5513389536ae3ffcb
+java_010,java,"public class Main {
+    public static int removeDuplicates(int[] arr) {
+        if (arr.length == 0) return 0;
+        int slow = 0;
+        for (int fast = 1; fast < arr.length; fast++) {
+            if (arr[fast] != arr[slow]) {
+                slow++;
+                arr[slow] = arr[fast];
+            }
+        }
+        return slow + 1;
+    }
+}",Two Pointer,O(n),ffd0edaca57f9e6b9ab3a5cc1982b7e754cec26f0168acb924b1b97c9c31fb7b
+java_011,java,"public class Main {
+    public static int maxWindowSum(int[] arr, int k) {
+        int sum = 0;
+        for (int i = 0; i < k; i++) sum += arr[i];
+        int best = sum;
+        for (int i = k; i < arr.length; i++) {
+            sum += arr[i] - arr[i - k];
+            best = Math.max(best, sum);
+        }
+        return best;
+    }
+}",Sliding Window,O(n),6f4d8422d4c63e9c074107b3fc95af89d0a065ba2a844f0b95f0c3668e1d3918
+java_012,java,"import java.util.HashSet;
+
+public class Main {
+    public static int longestUnique(String s) {
+        HashSet<Character> set = new HashSet<>();
+        int left = 0;
+        int best = 0;
+        for (int right = 0; right < s.length(); right++) {
+            while (set.contains(s.charAt(right))) {
+                set.remove(s.charAt(left++));
+            }
+            set.add(s.charAt(right));
+            best = Math.max(best, right - left + 1);
+        }
+        return best;
+    }
+}",Sliding Window,O(n),0b4d528d4e89e0ad5b29e20759d793a78e7db03e6d3cbf2f1cdba6fccb58a3dd
+java_013,java,"import java.util.Stack;
+
+public class Main {
+    public static boolean validParentheses(String s) {
+        Stack<Character> stack = new Stack<>();
+        for (char c : s.toCharArray()) {
+            if (c == '(') stack.push(c);
+            else if (c == ')') {
+                if (stack.empty()) return false;
+                stack.pop();
+            }
+        }
+        return stack.empty();
+    }
+}",Stack,O(n),7e243dfe131bb73c5dc5ac2f240061dbe63434d24ae01e4f2a5257581c15108e
+java_014,java,"import java.util.Stack;
+
+public class Main {
+    public static int[] nextGreater(int[] arr) {
+        int[] result = new int[arr.length];
+        Stack<Integer> stack = new Stack<>();
+        for (int i = arr.length - 1; i >= 0; i--) {
+            while (!stack.empty() && stack.peek() <= arr[i]) stack.pop();
+            result[i] = stack.empty() ? -1 : stack.peek();
+            stack.push(arr[i]);
+        }
+        return result;
+    }
+}",Stack,O(n),13c0d10436a67ef5acf89c375eb4818bd1fbd7550388283f4daa3ad9f1d2e56a
+java_015,java,"import java.util.LinkedList;
+import java.util.Queue;
+
+public class Main {
+    public static int processQueue(int[] arr) {
+        Queue<Integer> q = new LinkedList<>();
+        for (int x : arr) q.add(x);
+        int sum = 0;
+        while (!q.isEmpty()) sum += q.remove();
+        return sum;
+    }
+}",Queue,O(n),469511ca6efa33dfe837545edcef165697c0108d5de4ec048b79ccb444cfcd21
+java_016,java,"import java.util.LinkedList;
+import java.util.Queue;
+
+public class Main {
+    public static void generateBinary(int n) {
+        Queue<String> q = new LinkedList<>();
+        q.add(""1"");
+        for (int i = 0; i < n; i++) {
+            String current = q.remove();
+            q.add(current + ""0"");
+            q.add(current + ""1"");
+        }
+    }
+}",Queue,O(n),bc05844ec1fa8c0cff918c961db182997d57982d8b3f0b0d809ced19c9616385
+java_017,java,"public class Main {
+    static class Node {
+        int data;
+        Node next;
+        Node(int data) { this.data = data; }
+    }
+
+    public static Node reverse(Node head) {
+        Node prev = null;
+        Node current = head;
+        while (current != null) {
+            Node next = current.next;
+            current.next = prev;
+            prev = current;
+            current = next;
+        }
+        return prev;
+    }
+}",Linked List,O(n),07989d2c22be23e85ad7a59d28ae9fd6250f63246a469bc722feb1c43e835412
+java_018,java,"public class Main {
+    static class Node {
+        int data;
+        Node next;
+    }
+
+    public static boolean hasCycle(Node head) {
+        Node slow = head;
+        Node fast = head;
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+            if (slow == fast) return true;
+        }
+        return false;
+    }
+}",Linked List,O(n),3da2b8215fa024f0096ea9e99074ae939f1df7090e0cdaddf1c8652f6992b0d8
+java_019,java,"public class Main {
+    static class Node {
+        int data;
+        Node left, right;
+    }
+
+    public static void inorder(Node root) {
+        if (root == null) return;
+        inorder(root.left);
+        System.out.println(root.data);
+        inorder(root.right);
+    }
+}",Tree,O(n),e0509df46deab0f286fb76d863044ceb478d59d210942a5b306e61070d87f31a
+java_020,java,"public class Main {
+    static class Node {
+        int data;
+        Node left, right;
+    }
+
+    public static int height(Node root) {
+        if (root == null) return 0;
+        return 1 + Math.max(height(root.left), height(root.right));
+    }
+}",Tree,O(n),b9711850e5e0b31a1bee49d4633a818c46dab4e5017aaae0347ffd79932ce4e0
+java_021,java,"import java.util.*;
+
+public class Main {
+    public static void dfs(int node, List<List<Integer>> graph,
+                           boolean[] visited) {
+        visited[node] = true;
+        for (int next : graph.get(node)) {
+            if (!visited[next]) dfs(next, graph, visited);
+        }
+    }
+}",Graph,O(V+E),d79ea7179b72ced56f97cce131a0edace4c526ee8969e9d8176c7a819676907d
+java_022,java,"import java.util.*;
+
+public class Main {
+    public static void bfs(int start, List<List<Integer>> graph) {
+        boolean[] visited = new boolean[graph.size()];
+        Queue<Integer> q = new LinkedList<>();
+        visited[start] = true;
+        q.add(start);
+        while (!q.isEmpty()) {
+            int node = q.remove();
+            for (int next : graph.get(node)) {
+                if (!visited[next]) {
+                    visited[next] = true;
+                    q.add(next);
+                }
+            }
+        }
+    }
+}",Graph,O(V+E),b6720ee526ab37358868f7fb9b85e84cbc767d83bcdc9b6b50559aaaa78f412a
+java_023,java,"import java.util.Arrays;
+
+public class Main {
+    public static void sortActivities(int[][] activities) {
+        Arrays.sort(activities,
+            (a, b) -> Integer.compare(a[1], b[1]));
+    }
+}",Greedy,O(n log n),e4b06925fbfaf24ecc5ce3e971c377d1add3bdfd60e2e25a2d3c99382309fc6b
+java_024,java,"import java.util.Arrays;
+
+public class Main {
+    public static double fractionalKnapsack(int[] weight,
+                                            int[] value, int capacity) {
+        Integer[] ids = new Integer[weight.length];
+        for (int i = 0; i < ids.length; i++) ids[i] = i;
+        Arrays.sort(ids, (a, b) ->
+            Double.compare((double)value[b] / weight[b],
+                           (double)value[a] / weight[a]));
+        double total = 0;
+        for (int id : ids) {
+            if (capacity == 0) break;
+            int take = Math.min(capacity, weight[id]);
+            total += (double) take * value[id] / weight[id];
+            capacity -= take;
+        }
+        return total;
+    }
+}",Greedy,O(n log n),9833ee936833012721fe49fdbc1780d4bcd20410ab75abdadf6939f60b6cdf8b
+java_025,java,"public class Main {
+    public static int fibonacci(int n) {
+        if (n <= 1) return n;
+        int a = 0, b = 1;
+        for (int i = 2; i <= n; i++) {
+            int c = a + b;
+            a = b;
+            b = c;
+        }
+        return b;
+    }
+}",Dynamic Programming,O(n),6c9f0751dcb742c9cbfc5d4419c9ff5bab1b16414034fe9cc4078bcfd03ed7ea
+java_026,java,"public class Main {
+    public static int knapsack(int[] w, int[] v, int capacity) {
+        int n = w.length;
+        int[][] dp = new int[n + 1][capacity + 1];
+        for (int i = 1; i <= n; i++) {
+            for (int c = 0; c <= capacity; c++) {
+                dp[i][c] = dp[i - 1][c];
+                if (w[i - 1] <= c) {
+                    dp[i][c] = Math.max(dp[i][c],
+                        v[i - 1] + dp[i - 1][c - w[i - 1]]);
+                }
+            }
+        }
+        return dp[n][capacity];
+    }
+}",Dynamic Programming,O(nC),267647fffaa4994997158ce71e481893d8df3fbbfd1d29b183cf0c6b684cd42a
+java_027,java,"import java.util.HashMap;
+import java.util.Map;
+
+public class Main {
+    public static Map<Integer, Integer> frequencies(int[] arr) {
+        Map<Integer, Integer> map = new HashMap<>();
+        for (int x : arr) map.put(x, map.getOrDefault(x, 0) + 1);
+        return map;
+    }
+}",Hashing,O(n),9d10754143af22f76033d57004a908d03b8cc517c0f95550a69ee25b054e8b67
+java_028,java,"import java.util.HashMap;
+import java.util.Map;
+
+public class Main {
+    public static int[] twoSum(int[] arr, int target) {
+        Map<Integer, Integer> map = new HashMap<>();
+        for (int i = 0; i < arr.length; i++) {
+            int needed = target - arr[i];
+            if (map.containsKey(needed))
+                return new int[]{map.get(needed), i};
+            map.put(arr[i], i);
+        }
+        return new int[]{-1, -1};
+    }
+}",Hashing,O(n),ba8c49cd7319a20be7ea3aa02eb728e7ec70a5b57f19223d81f3d364640a72dc
+java_029,java,"public class Main {
+    public static int factorial(int n) {
+        if (n <= 1) return 1;
+        return n * factorial(n - 1);
+    }
+}",Recursion,O(n),39fd1472e8fb479d7ad601e9354a21eaa2d010de1e3cdab030596b5b98648a71
+java_030,java,"public class Main {
+    public static int binarySearch(int[] arr, int left,
+                                   int right, int target) {
+        if (left > right) return -1;
+        int mid = left + (right - left) / 2;
+        if (arr[mid] == target) return mid;
+        if (arr[mid] < target)
+            return binarySearch(arr, mid + 1, right, target);
+        return binarySearch(arr, left, mid - 1, target);
+    }
+}",Recursion,O(log n),d5d290a155cc53342704a16cfc6723744cf40e68a51195844fba8b697f93aae1
+cpp_001,cpp,"#include <vector>
+using namespace std;
+int findMax(vector<int>& arr) {
+    int maximum = arr[0];
+    for (int x : arr) {
+        if (x > maximum) maximum = x;
+    }
+    return maximum;
+}",Array,O(n),f6ee444e4279ae8d9586d03130484eb59169249a4fe6f812b8a34e9ec6d30448
+cpp_002,cpp,"#include <vector>
+#include <algorithm>
+using namespace std;
+void reverseArray(vector<int>& arr) {
+    int left = 0, right = (int)arr.size() - 1;
+    while (left < right) {
+        swap(arr[left], arr[right]);
+        left++;
+        right--;
+    }
+}",Array,O(n),0b8509d8030ed42cab24d7ceec27422ba355d4ab024486768ed5916dbc2c9717
+cpp_003,cpp,"#include <string>
+using namespace std;
+bool palindrome(string s) {
+    int left = 0, right = (int)s.size() - 1;
+    while (left < right) {
+        if (s[left] != s[right]) return false;
+        left++;
+        right--;
+    }
+    return true;
+}",String,O(n),36194ef891d5c3abb4d2f346501290eba13f532f95ec26e73c620ae2f89b816a
+cpp_004,cpp,"#include <string>
+using namespace std;
+int countVowels(string s) {
+    int count = 0;
+    for (char c : s) {
+        if (c == 'a' || c == 'e' || c == 'i' ||
+            c == 'o' || c == 'u') count++;
+    }
+    return count;
+}",String,O(n),ea57752e5c1ca2d91f96a305901cb27d60f04c37b59d07ea73e0c587f0e056f7
+cpp_005,cpp,"#include <vector>
+using namespace std;
+void bubbleSort(vector<int>& a) {
+    for (int i = 0; i < (int)a.size(); i++) {
+        for (int j = 0; j < (int)a.size() - i - 1; j++) {
+            if (a[j] > a[j + 1]) swap(a[j], a[j + 1]);
+        }
+    }
+}",Sorting,O(n^2),896b1b83e6a2c9d3daf7e92f2df15a4dab7827d036e4df266abf9da26d3a861e
+cpp_006,cpp,"#include <vector>
+#include <algorithm>
+using namespace std;
+void mergeSort(vector<int>& a) {
+    sort(a.begin(), a.end());
+}",Sorting,O(n log n),31c5ed479d28d28d8953fe435c7b00fbb5ada9dabfecefb74f6ba6c4100a6059
+cpp_007,cpp,"#include <vector>
+using namespace std;
+int linearSearch(vector<int>& a, int target) {
+    for (int i = 0; i < (int)a.size(); i++)
+        if (a[i] == target) return i;
+    return -1;
+}",Searching,O(n),4b5d070de9abdc5bcf90e21a7418746fc6566908c45910adc9c21a97ea32315d
+cpp_008,cpp,"#include <vector>
+using namespace std;
+int binarySearch(vector<int>& a, int target) {
+    int left = 0, right = (int)a.size() - 1;
+    while (left <= right) {
+        int mid = left + (right - left) / 2;
+        if (a[mid] == target) return mid;
+        if (a[mid] < target) left = mid + 1;
+        else right = mid - 1;
+    }
+    return -1;
+}",Searching,O(log n),8427c14d8a6037f0642222eb0ad008b216271070af2f1d0be425985321d170b5
+cpp_009,cpp,"#include <vector>
+using namespace std;
+bool pairSum(vector<int>& a, int target) {
+    int left = 0, right = (int)a.size() - 1;
+    while (left < right) {
+        int sum = a[left] + a[right];
+        if (sum == target) return true;
+        if (sum < target) left++;
+        else right--;
+    }
+    return false;
+}",Two Pointer,O(n),2c27fa31356774da86eaf32ca1004c3cd50004bbfd48d6a6287310c80e604868
+cpp_010,cpp,"#include <vector>
+using namespace std;
+int removeDuplicates(vector<int>& a) {
+    if (a.empty()) return 0;
+    int slow = 0;
+    for (int fast = 1; fast < (int)a.size(); fast++) {
+        if (a[fast] != a[slow]) a[++slow] = a[fast];
+    }
+    return slow + 1;
+}",Two Pointer,O(n),a3cb64460d26ddb479b93f0b228bf6d377252269c970b6cc90440da75dbdbfe9
+cpp_011,cpp,"#include <vector>
+#include <algorithm>
+using namespace std;
+int maxWindowSum(vector<int>& a, int k) {
+    int sum = 0;
+    for (int i = 0; i < k; i++) sum += a[i];
+    int best = sum;
+    for (int i = k; i < (int)a.size(); i++) {
+        sum += a[i] - a[i - k];
+        best = max(best, sum);
+    }
+    return best;
+}",Sliding Window,O(n),732eab07c8f7090378e8308b2db5d0ace373da082b1912d6aa244843036cc81d
+cpp_012,cpp,"#include <string>
+#include <unordered_set>
+#include <algorithm>
+using namespace std;
+int longestUnique(string s) {
+    unordered_set<char> seen;
+    int left = 0, best = 0;
+    for (int right = 0; right < (int)s.size(); right++) {
+        while (seen.count(s[right])) seen.erase(s[left++]);
+        seen.insert(s[right]);
+        best = max(best, right - left + 1);
+    }
+    return best;
+}",Sliding Window,O(n),5dcd37a0d66a3edc67f3ec173d62f2558bcd03116a8c94dbd2f23ce5e19631dc
+cpp_013,cpp,"#include <stack>
+#include <string>
+using namespace std;
+bool validParentheses(string s) {
+    stack<char> st;
+    for (char c : s) {
+        if (c == '(') st.push(c);
+        else if (c == ')') {
+            if (st.empty()) return false;
+            st.pop();
+        }
+    }
+    return st.empty();
+}",Stack,O(n),5166994678460b16bca33250c23f976734134bec4c2ac4bd44d77c431164d5f3
+cpp_014,cpp,"#include <vector>
+#include <stack>
+using namespace std;
+vector<int> nextGreater(vector<int>& a) {
+    vector<int> result(a.size());
+    stack<int> st;
+    for (int i = (int)a.size() - 1; i >= 0; i--) {
+        while (!st.empty() && st.top() <= a[i]) st.pop();
+        result[i] = st.empty() ? -1 : st.top();
+        st.push(a[i]);
+    }
+    return result;
+}",Stack,O(n),2dbf03c6ed4f75f5f1094ba9e1fdec5dd9ccde0a2ba7757bf2dc988b6f4738d7
+cpp_015,cpp,"#include <queue>
+#include <vector>
+using namespace std;
+int processQueue(vector<int>& a) {
+    queue<int> q;
+    for (int x : a) q.push(x);
+    int sum = 0;
+    while (!q.empty()) {
+        sum += q.front();
+        q.pop();
+    }
+    return sum;
+}",Queue,O(n),75b55b26fff808ffd23dbbcadc797e24f328c8de4fe70380b0023bbbb2b68a85
+cpp_016,cpp,"#include <queue>
+#include <string>
+using namespace std;
+void generateBinary(int n) {
+    queue<string> q;
+    q.push(""1"");
+    for (int i = 0; i < n; i++) {
+        string current = q.front();
+        q.pop();
+        q.push(current + ""0"");
+        q.push(current + ""1"");
+    }
+}",Queue,O(n),f475ca44266393b419e3957d4df31d2eb4ed0b1abcf07496365068fd27522725
+cpp_017,cpp,"struct Node {
+    int data;
+    Node* next;
+};
+Node* reverseList(Node* head) {
+    Node* prev = nullptr;
+    Node* current = head;
+    while (current != nullptr) {
+        Node* next = current->next;
+        current->next = prev;
+        prev = current;
+        current = next;
+    }
+    return prev;
+}",Linked List,O(n),f9aebff2565f7f523423c987cc8ce874e21618ddd684930025bee3f47b48884e
+cpp_018,cpp,"struct Node {
+    int data;
+    Node* next;
+};
+bool hasCycle(Node* head) {
+    Node* slow = head;
+    Node* fast = head;
+    while (fast && fast->next) {
+        slow = slow->next;
+        fast = fast->next->next;
+        if (slow == fast) return true;
+    }
+    return false;
+}",Linked List,O(n),58476778d7f6ea115acd73c6dd1c6f07065feb9e7f7abeb95410d7bc43c9c09a
+cpp_019,cpp,"#include <iostream>
+using namespace std;
+struct Node {
+    int data;
+    Node* left;
+    Node* right;
+};
+void inorder(Node* root) {
+    if (!root) return;
+    inorder(root->left);
+    cout << root->data;
+    inorder(root->right);
+}",Tree,O(n),77dee48afcf75e5aca5a32cd4cb3a2a4bf94b4711c70b7b590262ef6402c97c6
+cpp_020,cpp,"#include <algorithm>
+using namespace std;
+struct Node {
+    int data;
+    Node* left;
+    Node* right;
+};
+int height(Node* root) {
+    if (!root) return 0;
+    return 1 + max(height(root->left), height(root->right));
+}",Tree,O(n),40fbf87d4d426159ab3b03da45c5e5a1db46f5e78e8128fa2c086f77ab257191
+cpp_021,cpp,"#include <vector>
+using namespace std;
+void dfs(int node, vector<vector<int>>& graph,
+         vector<bool>& visited) {
+    visited[node] = true;
+    for (int next : graph[node]) {
+        if (!visited[next]) dfs(next, graph, visited);
+    }
+}",Graph,O(V+E),94813f044ff895154e86e23d398834466f0ba27d641732eaaa37cd71fba36c2f
+cpp_022,cpp,"#include <vector>
+#include <queue>
+using namespace std;
+void bfs(int start, vector<vector<int>>& graph) {
+    vector<bool> visited(graph.size(), false);
+    queue<int> q;
+    visited[start] = true;
+    q.push(start);
+    while (!q.empty()) {
+        int node = q.front();
+        q.pop();
+        for (int next : graph[node]) {
+            if (!visited[next]) {
+                visited[next] = true;
+                q.push(next);
+            }
+        }
+    }
+}",Graph,O(V+E),f6151d240accf40dabfab724a394b2d57f5beed07262a93af594e6e1a804b2a3
+cpp_023,cpp,"#include <vector>
+#include <algorithm>
+using namespace std;
+void sortActivities(vector<pair<int,int>>& activities) {
+    sort(activities.begin(), activities.end(),
+         [](auto a, auto b) { return a.second < b.second; });
+}",Greedy,O(n log n),0172b098cc01938db1f9fe7b424fadaac97336e8eb00e60470da47d9e48d08c0
+cpp_024,cpp,"#include <vector>
+#include <algorithm>
+using namespace std;
+double fractionalKnapsack(vector<int>& w, vector<int>& v,
+                          int capacity) {
+    vector<int> ids(w.size());
+    for (int i = 0; i < (int)ids.size(); i++) ids[i] = i;
+    sort(ids.begin(), ids.end(), [&](int a, int b) {
+        return (double)v[a] / w[a] > (double)v[b] / w[b];
+    });
+    double total = 0;
+    for (int id : ids) {
+        if (capacity == 0) break;
+        int take = min(capacity, w[id]);
+        total += (double)take * v[id] / w[id];
+        capacity -= take;
+    }
+    return total;
+}",Greedy,O(n log n),e8d15bd3579c0fc0500be621a4461f029c9d3fb40f679389dc23309ead35921a
+cpp_025,cpp,"#include <vector>
+using namespace std;
+int fibonacci(int n) {
+    if (n <= 1) return n;
+    int a = 0, b = 1;
+    for (int i = 2; i <= n; i++) {
+        int c = a + b;
+        a = b;
+        b = c;
+    }
+    return b;
+}",Dynamic Programming,O(n),40bd64614765f47285dae20db0faec5b9986f61675cce4928cf759e2867c8d81
+cpp_026,cpp,"#include <vector>
+#include <algorithm>
+using namespace std;
+int knapsack(vector<int>& w, vector<int>& v, int capacity) {
+    int n = w.size();
+    vector<vector<int>> dp(n + 1, vector<int>(capacity + 1, 0));
+    for (int i = 1; i <= n; i++) {
+        for (int c = 0; c <= capacity; c++) {
+            dp[i][c] = dp[i - 1][c];
+            if (w[i - 1] <= c)
+                dp[i][c] = max(dp[i][c],
+                    v[i - 1] + dp[i - 1][c - w[i - 1]]);
+        }
+    }
+    return dp[n][capacity];
+}",Dynamic Programming,O(nC),bd18f18dc21c3b92362dfe64426d32cbb3c74f2db9e91ac8d9a0c2da3e296c60
+cpp_027,cpp,"#include <unordered_map>
+#include <vector>
+using namespace std;
+unordered_map<int,int> frequencies(vector<int>& a) {
+    unordered_map<int,int> freq;
+    for (int x : a) freq[x]++;
+    return freq;
+}",Hashing,O(n),dd463a53301b064156a36c8e6b23700d067e6f2bd9aacec7ff8fe61888a6dd59
+cpp_028,cpp,"#include <unordered_map>
+#include <vector>
+using namespace std;
+vector<int> twoSum(vector<int>& a, int target) {
+    unordered_map<int,int> seen;
+    for (int i = 0; i < (int)a.size(); i++) {
+        int needed = target - a[i];
+        if (seen.count(needed)) return {seen[needed], i};
+        seen[a[i]] = i;
+    }
+    return {-1, -1};
+}",Hashing,O(n),6f08ac86c110dc17926b3596122ab3152a761501cb650e19fecfbfa4c8acb736
+cpp_029,cpp,"int factorial(int n) {
+    if (n <= 1) return 1;
+    return n * factorial(n - 1);
+}",Recursion,O(n),3dafbe77bc73cc0d8391301311d0c00847bcb84ab666ab7a7149e56779b81d17
+cpp_030,cpp,"#include <vector>
+using namespace std;
+int binarySearch(vector<int>& a, int left, int right, int target) {
+    if (left > right) return -1;
+    int mid = left + (right - left) / 2;
+    if (a[mid] == target) return mid;
+    if (a[mid] < target)
+        return binarySearch(a, mid + 1, right, target);
+    return binarySearch(a, left, mid - 1, target);
+}",Recursion,O(log n),231f32069f8a57c248f7919a6a0853701717aafe9f11705e4cfc3d6d8ddf9127
